@@ -1,0 +1,925 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOBILO — Is That Phone Offer Fair?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --paper: #F3ECE1;
+    --card: #FFFFFF;
+    --ink: #241710;
+    --muted: #786559;
+    --line: #E3D6C7;
+    --brown: #6F442A;
+    --brown-dark: #4A2B18;
+    --caramel: #C68B59;
+    --cream-badge: #EFE3D3;
+    --dark-surface: #231710;
+    --shadow: 0 18px 50px rgba(36, 23, 16, 0.07);
+    --good: #2E6F40;
+    --warn: #B86B28;
+    --bad: #A63A2B;
+  }
+
+  [data-theme="dark"] {
+    --bg: #17100C;
+    --paper: #211711;
+    --card: #281C15;
+    --ink: #F7F1E8;
+    --muted: #B5A295;
+    --line: #3C2B21;
+    --brown: #C68B59;
+    --brown-dark: #E2B083;
+    --caramel: #D69E6C;
+    --cream-badge: #38271D;
+    --dark-surface: #120C08;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+    transition: background 0.25s, color 0.25s;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: auto; padding: 0 28px; }
+  .mono {
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  /* Navigation */
+  .nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 20;
+  }
+  .brand {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+  }
+  .brand span.logo-box {
+    display: inline-grid;
+    place-items: center;
+    background: var(--brown);
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    margin-right: 9px;
+    font-size: 15px;
+  }
+  .navlinks { display: flex; gap: 28px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .navlinks a:hover { color: var(--brown); }
+  .navright { display: flex; gap: 10px; align-items: center; }
+  .theme {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 30px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 68px 0 58px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--brown);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(111, 68, 42, 0.16);
+  }
+  .hero h1 {
+    font-size: clamp(48px, 6.8vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    margin: 0 0 22px;
+    font-weight: 800;
+  }
+  .hero h1 em { font-style: normal; color: var(--brown); }
+  .hero p { max-width: 470px; color: var(--muted); line-height: 1.75; font-size: 14.5px; }
+  .actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn {
+    border: 0;
+    border-radius: 30px;
+    padding: 14px 22px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--brown); color: #FFFFFF; }
+  .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+  /* Hero Visual Card */
+  .hero-art {
+    min-height: 410px;
+    background: var(--dark-surface);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    color: #FAF7F2;
+    border: 1px solid #3A271C;
+  }
+  .art-top { display: flex; justify-content: space-between; color: #CBB7A7; }
+  .phone {
+    position: absolute;
+    width: 176px;
+    height: 315px;
+    border: 5px solid #8C6D59;
+    border-radius: 30px;
+    background: linear-gradient(150deg, #B98963, #5B3822 65%, #26160D);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -44%) rotate(-10deg);
+    box-shadow: 20px 25px 60px rgba(0, 0, 0, 0.65);
+  }
+  .phone:before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 22px;
+    background: radial-gradient(circle at 70% 25%, rgba(245, 224, 200, 0.35), transparent 35%),
+                linear-gradient(155deg, #8B5A3C, #382113);
+  }
+  .camera {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #2C1A10;
+    border: 1px solid #C69B7B;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 7px;
+  }
+  .camera i { border-radius: 50%; background: #140B06; border: 2.5px solid #9D765B; }
+  .float {
+    position: absolute;
+    background: #FFFFFF;
+    color: #241710;
+    border-radius: 10px;
+    padding: 13px 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .float strong { font-size: 19px; display: block; letter-spacing: -0.04em; margin-top: 2px; }
+  .float small { font-size: 9px; font-family: 'DM Mono', monospace; color: #786559; }
+  .f1 { left: 22px; bottom: 52px; }
+  .f2 { right: 20px; top: 105px; }
+  .f3 { right: 28px; bottom: 30px; background: var(--caramel); color: #1E120B; }
+  .f3 small { color: #2D1B10; font-weight: 700; }
+
+  /* Ticker */
+  .ticker {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: var(--muted);
+  }
+  .ticker b { color: var(--ink); font-size: 11.5px; }
+
+  /* Sections */
+  .section { padding: 82px 0; border-bottom: 1px solid var(--line); }
+  .section:last-of-type { border-bottom: 0; }
+  .sectionhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    gap: 20px;
+  }
+  .sectionhead h2 {
+    font-size: clamp(32px, 4.6vw, 52px);
+    letter-spacing: -0.05em;
+    line-height: 1.03;
+    margin: 10px 0 0;
+  }
+  .sectionhead p { color: var(--muted); font-size: 13px; max-width: 360px; line-height: 1.65; margin: 0; }
+
+  /* Check Your Phone Workspace (Fairo-inspired) */
+  .workspace { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 20px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .panel.dark {
+    background: var(--dark-surface);
+    color: #FAF7F2;
+    border-color: #3A271C;
+  }
+  .panelhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+  .field label span { color: var(--muted); font-weight: 500; font-size: 11px; }
+  .field input[type="number"], .field input[type="text"], .field select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--brown); }
+  .range { display: flex; align-items: center; gap: 12px; }
+  .range input { flex: 1; accent-color: var(--brown); cursor: pointer; }
+  .range output { min-width: 64px; text-align: right; font: 12px 'DM Mono', monospace; color: var(--brown); font-weight: 600; }
+
+  /* Result Card */
+  .result { display: flex; flex-direction: column; justify-content: space-between; }
+  .price { font-size: clamp(42px, 5.5vw, 66px); letter-spacing: -0.05em; font-weight: 800; margin: 10px 0 4px; color: #FFFFFF; }
+  .price small { font-size: 15px; letter-spacing: 0; color: #CBB7A7; font-weight: 500; }
+  .resultsub { color: #CBB7A7; font-size: 12px; }
+
+  /* Offer Spectrum Bar (Fairo feature) */
+  .spectrum-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+  }
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font: 10px 'DM Mono', monospace;
+    color: #CBB7A7;
+    margin-bottom: 8px;
+  }
+  .spectrum-track {
+    position: relative;
+    height: 10px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #A63A2B 0%, #D69E6C 48%, #4C8C5A 100%);
+    margin: 12px 0;
+  }
+  .marker {
+    position: absolute;
+    top: -5px;
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: left 0.35s ease;
+  }
+  .marker.fair { background: #FFFFFF; box-shadow: 0 0 8px #FFF; }
+  .marker.offer { background: #F5C26B; width: 12px; height: 12px; top: -1px; border-radius: 50%; border: 2px solid #231710; }
+  .verdict-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12.5px; }
+  .verdict-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font: 10px 'DM Mono', monospace;
+    font-weight: 700;
+    background: var(--caramel);
+    color: #231710;
+  }
+
+  .resultbottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .metric span { display: block; color: #B5A295; font-size: 9.5px; font-family: 'DM Mono', monospace; margin-bottom: 5px; }
+  .metric strong { font: 16px 'DM Mono', monospace; color: #FAF7F2; }
+
+  /* Stat strip */
+  .statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: var(--paper); }
+  .stat strong { display: block; font-size: 26px; letter-spacing: -0.04em; color: var(--brown); }
+  .stat span { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--muted); }
+
+  /* Two Methods & Error Bowl */
+  .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .method { border: 1px solid var(--line); border-radius: 12px; padding: 26px; background: var(--card); }
+  .method .number { font: 11px 'DM Mono', monospace; color: var(--brown); font-weight: 600; }
+  .method h3 { font-size: 22px; letter-spacing: -0.03em; margin: 12px 0 8px; }
+  .method p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+  .formula {
+    padding: 13px 15px;
+    background: var(--paper);
+    font: 11.5px 'DM Mono', monospace;
+    overflow-wrap: anywhere;
+    margin-top: 16px;
+    border-left: 3px solid var(--brown);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .visual-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 18px; }
+  .compare { background: var(--dark-surface); color: #FAF7F2; padding: 28px; border-radius: 12px; }
+  .compare h3 { font-size: 24px; letter-spacing: -0.03em; margin: 8px 0; }
+  .compare p { color: #CBB7A7; font-size: 12.5px; line-height: 1.65; }
+  .barrow { display: grid; grid-template-columns: 120px 1fr 90px; align-items: center; gap: 12px; margin: 16px 0; font-size: 12px; }
+  .bartrack { height: 9px; background: #3D2B20; border-radius: 20px; overflow: hidden; }
+  .barfill { height: 100%; background: var(--caramel); width: 0; transition: width 0.5s; }
+  .barvalue { text-align: right; font: 11.5px 'DM Mono', monospace; }
+
+  .bowl-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  canvas { width: 100%; height: 190px; border-radius: 8px; background: var(--paper); display: block; margin-top: 12px; }
+
+  /* Dataset & Add Row */
+  .add-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    background: var(--paper);
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    margin-bottom: 18px;
+    align-items: end;
+  }
+  .add-form .field { margin-bottom: 0; }
+  .datawrap { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  th { font: 10px 'DM Mono', monospace; color: var(--muted); text-transform: uppercase; background: var(--paper); }
+  td:nth-child(4) { font-family: 'DM Mono', monospace; font-weight: 600; }
+  tr:last-child td { border: 0; }
+
+  .pill {
+    background: var(--cream-badge);
+    color: var(--brown-dark);
+    border-radius: 30px;
+    padding: 5px 10px;
+    font: 9.5px 'DM Mono', monospace;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .foot {
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    background: var(--brown-dark);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: 0.25s;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 860px) {
+    .hero, .workspace, .methods, .visual-grid { grid-template-columns: 1fr; }
+    .navlinks { display: none; }
+    .sectionhead { display: block; }
+    .sectionhead p { margin-top: 12px; }
+    .add-form { grid-template-columns: 1fr 1fr; }
+    .statgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="#">
+      <span class="logo-box">M</span>MOBILO
+      <span style="font-weight:500;color:var(--muted);font-size:10px;letter-spacing:1px;margin-left:8px">/ VALUATION LAB</span>
+    </a>
+    <div class="navlinks">
+      <a href="#check">Check a Price</a>
+      <a href="#method">Two Methods</a>
+      <a href="#data">Past Sales</a>
+    </div>
+    <div class="navright">
+      <span class="pill">● MODEL LIVE</span>
+      <button class="theme" id="theme" title="Toggle Dark/Light">☾</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono"><i class="dot"></i> SECOND-HAND PHONE PRICE INTELLIGENCE</div>
+      <h1>Is that phone<br>offer <em>fair?</em></h1>
+      <p>Shops often offer too little for used phones. MOBILO learns from past sales data using two independent machine-learning methods so you know what your phone is truly worth before you buy or sell.</p>
+      <div class="actions">
+        <a class="btn primary" href="#check">Check my phone ↗</a>
+        <a class="btn outline" href="#method">See the maths ↓</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-top mono"><span>MOBILO / RESALE ENGINE</span><span>01 — 03</span></div>
+      <div class="phone"><div class="camera"><i></i><i></i><i></i><i></i></div></div>
+      <div class="float f1"><small>FAIR RESALE VALUE</small><strong>₹ 28,640</strong></div>
+      <div class="float f2"><small>METHOD AGREEMENT</small><strong>99.9%</strong></div>
+      <div class="float f3"><small>OFFER VERDICT</small><strong>✓ FAIR DEAL</strong></div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <b>01 / LEARN FROM PAST SALES</b>
+    <span class="mono">AGE + STORAGE → FAIR PRICE</span>
+    <b>02 / TWO INDEPENDENT METHODS</b>
+    <span class="mono">NORMAL EQUATION × GRADIENT DESCENT</span>
+    <b>03 / VERIFY ANY OFFER</b>
+  </div>
+
+  <!-- Section 01: Check Your Phone & Offer Fairness -->
+  <section class="section" id="check">
+    <div class="sectionhead">
+      <div>
+        <div class="mono">01 — CHECK YOUR PHONE</div>
+        <h2>Put a fair price on it.</h2>
+      </div>
+      <p>Adjust your phone's age and storage—and optionally enter an offer you received—to see if it is fair.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="panel">
+        <div class="panelhead"><b>Phone &amp; Offer Details</b><span class="pill">LIVE INPUT</span></div>
+        
+        <div class="field">
+          <label>Phone age <span>Years since launch/purchase</span></label>
+          <div class="range">
+            <input id="age" type="range" min="0" max="6" step="0.5" value="2">
+            <output id="ageOut">2.0 yrs</output>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Storage capacity <span>Internal memory</span></label>
+          <select id="storage">
+            <option value="64">64 GB</option>
+            <option value="128" selected>128 GB</option>
+            <option value="256">256 GB</option>
+            <option value="512">512 GB</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Offer you received (₹) <span>Optional — compare against fair value</span></label>
+          <input id="offerInput" type="number" placeholder="e.g. 24000" value="25000" step="500">
+        </div>
+
+        <button class="btn primary" style="width:100%;justify-content:center" id="calculate">Recalculate fair price ↗</button>
+        <p class="mono" style="margin-top:14px;line-height:1.6;text-transform:none;letter-spacing:0">
+          Both formulas learn directly from the past sales table below using Age and Storage as predictors.
+        </p>
+      </div>
+
+      <div class="panel dark result">
+        <div>
+          <div class="mono" style="color:#CBB7A7">FAIR PRICE IF YOU SELL IT / INR</div>
+          <div class="price" id="predicted">₹ 28,640<small> approx.</small></div>
+          <div class="resultsub" id="shopEstimate">Shops typically trade in around ₹ 24,340 (−15%)</div>
+
+          <!-- Offer Comparison Spectrum -->
+          <div class="spectrum-box">
+            <div class="spectrum-labels">
+              <span>LOWBALL</span>
+              <span>FAIR RANGE</span>
+              <span>GREAT OFFER</span>
+            </div>
+            <div class="spectrum-track">
+              <div class="marker fair" id="fairMarker" style="left:65%" title="Model Fair Price"></div>
+              <div class="marker offer" id="offerMarker" style="left:52%" title="Your Offer"></div>
+            </div>
+            <div class="verdict-row">
+              <span style="color:#CBB7A7" id="offerCompareText">Your offer (₹25,000) is ₹3,640 below fair value</span>
+              <span class="verdict-badge" id="verdictBadge">SLIGHTLY LOW</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="resultbottom">
+            <div class="metric"><span>NORMAL EQUATION</span><strong id="ols">₹ 28,640</strong></div>
+            <div class="metric"><span>GRADIENT DESCENT</span><strong id="gd">₹ 28,612</strong></div>
+            <div class="metric"><span>AGREEMENT</span><strong id="difference">99.9%</strong></div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" id="explain">Explain formula ↓</button>
+          </div>
+          <p id="explainText" style="font-size:12px;color:#CBB7A7;line-height:1.6;margin-top:12px;margin-bottom:0">
+            Click "Explain formula" to see the exact step-by-step price breakdown for your phone's age and storage.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="statgrid">
+      <div class="stat"><strong id="sampStat">12</strong><span>PAST SALES LEARNED</span></div>
+      <div class="stat"><strong>2</strong><span>INDEPENDENT FORMULAS</span></div>
+      <div class="stat"><strong id="agree">99.9%</strong><span>FORMULA CONVERGENCE</span></div>
+    </div>
+  </section>
+
+  <!-- Section 02: Two Methods & Why They Agree -->
+  <section class="section" id="method">
+    <div class="sectionhead">
+      <div>
+        <div class="mono">02 — THE MATHS, TWO WAYS</div>
+        <h2>Two paths. One answer.</h2>
+      </div>
+      <p>To make the estimate trustworthy, MOBILO finds the pricing formula in two completely different ways and verifies they agree.</p>
+    </div>
+
+    <div class="methods">
+      <div class="method">
+        <div class="number">WAY 01 / CLOSED-FORM ANALYTICAL</div>
+        <h3>Normal Equation (OLS)</h3>
+        <p>Jumps directly to the exact mathematical minimum of squared errors in a single matrix operation: <b>w = (XᵀX)⁻¹ Xᵀy</b>. No iteration or learning rate needed.</p>
+        <div class="formula" id="olsFormula">Price = β₀ + β₁(Age) + β₂(Storage)</div>
+      </div>
+      <div class="method">
+        <div class="number">WAY 02 / ITERATIVE OPTIMIZATION</div>
+        <h3>Gradient Descent</h3>
+        <p>Starts from an initial guess and walks downhill step-by-step (<b>w := w − α·∇J(w)</b>) over 18,000 steps until prediction error stops shrinking.</p>
+        <div class="formula" id="gdFormula">w = [0, 0, 0] · α = 0.025 · 18,000 steps</div>
+      </div>
+    </div>
+
+    <div class="visual-grid">
+      <div class="compare">
+        <div class="mono" style="color:#CBB7A7">SIDE-BY-SIDE COMPARISON</div>
+        <h3>Do both formulas agree?</h3>
+        <p>Because mean squared error forms a smooth convex bowl with a single global minimum, Gradient Descent walks straight to the exact spot where the Normal Equation jumps.</p>
+        <div style="margin-top:22px">
+          <div class="barrow">
+            <span>Normal Eq.</span>
+            <div class="bartrack"><div class="barfill" id="bar1"></div></div>
+            <span class="barvalue" id="barval1">₹28,640</span>
+          </div>
+          <div class="barrow">
+            <span>Gradient Desc.</span>
+            <div class="bartrack"><div class="barfill" id="bar2" style="background:#E6C29F"></div></div>
+            <span class="barvalue" id="barval2">₹28,612</span>
+          </div>
+        </div>
+        <div class="formula" style="background:#332218;color:#F3E5D8;border-left-color:var(--caramel)" id="equation">
+          Both methods agree within 0.10%.
+        </div>
+      </div>
+
+      <div class="bowl-card">
+        <div>
+          <div class="mono">CONVERGENCE &amp; ERROR BOWL</div>
+          <h3 style="margin:8px 0 4px;font-size:19px">Why both methods meet</h3>
+          <p style="font-size:12px;color:var(--muted);margin:0;line-height:1.5">
+            The trail shows Gradient Descent walking down the convex error bowl straight into the Normal Equation target.
+          </p>
+        </div>
+        <canvas id="bowlCanvas" width="360" height="190"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Past Sales Dataset -->
+  <section class="section" id="data">
+    <div class="sectionhead">
+      <div>
+        <div class="mono">03 — PAST SALES DATASET</div>
+        <h2>Every estimate has a history.</h2>
+      </div>
+      <p>Add your own past phone sales below. Both formulas immediately retrain on the updated dataset.</p>
+    </div>
+
+    <div class="add-form">
+      <div class="field">
+        <label>Age (years)</label>
+        <input id="newAge" type="number" step="0.5" min="0" max="10" value="1.5">
+      </div>
+      <div class="field">
+        <label>Storage (GB)</label>
+        <select id="newStorage">
+          <option value="64">64 GB</option>
+          <option value="128" selected>128 GB</option>
+          <option value="256">256 GB</option>
+          <option value="512">512 GB</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Sold Price (₹)</label>
+        <input id="newPrice" type="number" step="500" min="1000" value="33500">
+      </div>
+      <button class="btn primary" id="addCustom">＋ Add sale &amp; retrain</button>
+    </div>
+
+    <div class="datawrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Listing ID</th>
+            <th>Age (years)</th>
+            <th>Storage</th>
+            <th>Sold Price (₹)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="actions" style="margin-top:18px">
+      <button class="btn outline" id="reset">Reset to default sales</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 MOBILO / SECOND-HAND PHONE PRICE PREDICTOR</span>
+    <span>TWO METHODS · ONE TRUSTWORTHY PRICE</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Model updated successfully.</div>
+
+<script>
+const initial = [
+  { age: 0.5, storage: 64, price: 42000 },
+  { age: 1.0, storage: 128, price: 39000 },
+  { age: 1.5, storage: 128, price: 34000 },
+  { age: 2.0, storage: 256, price: 36500 },
+  { age: 2.5, storage: 64, price: 22500 },
+  { age: 3.0, storage: 128, price: 24500 },
+  { age: 3.5, storage: 256, price: 27000 },
+  { age: 4.0, storage: 64, price: 14500 },
+  { age: 4.5, storage: 128, price: 16500 },
+  { age: 5.0, storage: 256, price: 18500 },
+  { age: 1.0, storage: 256, price: 45500 },
+  { age: 3.0, storage: 512, price: 31000 }
+];
+
+let data = initial.map(x => ({ ...x }));
+let models = { ols: [0, 0, 0], gd: [0, 0, 0] };
+
+const $ = id => document.getElementById(id);
+const fmt = n => '₹ ' + Math.round(n).toLocaleString('en-IN');
+
+function solve(A, b) {
+  let n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let i = 0; i < n; i++) {
+    let max = i;
+    for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[max][i])) max = k;
+    [M[i], M[max]] = [M[max], M[i]];
+    let p = M[i][i];
+    if (Math.abs(p) < 1e-10) continue;
+    for (let j = i; j <= n; j++) M[i][j] /= p;
+    for (let k = 0; k < n; k++) if (k !== i) {
+      let f = M[k][i];
+      for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+    }
+  }
+  return M.map(r => r[n]);
+}
+
+function features(d) { return [1, d.age, d.storage / 128]; }
+
+function train() {
+  let X = data.map(features), y = data.map(d => d.price), p = 3;
+  let A = Array.from({ length: p }, () => Array(p).fill(0)), b = Array(p).fill(0);
+  X.forEach((r, i) => {
+    for (let j = 0; j < p; j++) {
+      b[j] += r[j] * y[i];
+      for (let k = 0; k < p; k++) A[j][k] += r[j] * r[k];
+    }
+  });
+  models.ols = solve(A, b);
+
+  let mean = y.reduce((a, v) => a + v, 0) / y.length;
+  let theta = [mean, 0, 0], alpha = 0.025;
+  for (let it = 0; it < 18000; it++) {
+    let g = [0, 0, 0];
+    X.forEach((r, i) => {
+      let e = r.reduce((s, v, j) => s + v * theta[j], 0) - y[i];
+      g = g.map((v, j) => v + e * r[j] / y.length);
+    });
+    theta = theta.map((v, j) => v - alpha * g[j] / [1, 8, 4][j]);
+  }
+  models.gd = theta;
+  drawBowl();
+}
+
+function raw(m, age, storage) { return m[0] + m[1] * age + m[2] * (storage / 128); }
+
+function prediction() {
+  let age = +$('age').value, storage = +$('storage').value;
+  let a = Math.max(1500, raw(models.ols, age, storage));
+  let b = Math.max(1500, raw(models.gd, age, storage));
+  let avg = (a + b) / 2;
+  let diff = Math.abs(a - b) / Math.max(1, avg) * 100;
+  let agreement = Math.max(0, 100 - diff);
+
+  $('predicted').innerHTML = fmt(avg) + '<small> approx.</small>';
+  $('shopEstimate').textContent = `Shops typically trade in around ${fmt(avg * 0.85)} (−15% margin)`;
+  $('ols').textContent = fmt(a);
+  $('gd').textContent = fmt(b);
+  $('difference').textContent = agreement.toFixed(1) + '%';
+  $('samples').textContent = data.length;
+  $('agree').textContent = agreement.toFixed(1) + '%';
+  $('barval1').textContent = fmt(a);
+  $('barval2').textContent = fmt(b);
+
+  let max = Math.max(a, b, 1);
+  $('bar1').style.width = (a / max * 100) + '%';
+  $('bar2').style.width = (b / max * 100) + '%';
+
+  $('equation').textContent = diff < 1
+    ? `Both methods agree closely (difference: ${diff.toFixed(3)}%). Gradient Descent converged onto the Normal Equation minimum.`
+    : `Difference is ${diff.toFixed(2)}%. Both formulas reflect depreciation per year and storage premium.`;
+
+  $('olsFormula').textContent = `Price = ${models.ols[0].toFixed(0)} ${models.ols[1] >= 0 ? '+' : '−'} ${Math.abs(models.ols[1]).toFixed(0)}×Age ${models.ols[2] >= 0 ? '+' : '−'} ${Math.abs(models.ols[2]).toFixed(0)}×(Storage/128)`;
+  $('gdFormula').textContent = `w = [${models.gd.map(v => v.toFixed(0)).join(', ')}] · α = 0.025 · 18,000 steps`;
+
+  // Update Offer Fairness Spectrum
+  let offer = +$('offerInput').value;
+  let fairPct = 62;
+  $('fairMarker').style.left = fairPct + '%';
+  if (offer > 0) {
+    let ratio = offer / avg;
+    let offerPct = Math.min(95, Math.max(6, fairPct * ratio));
+    $('offerMarker').style.display = 'block';
+    $('offerMarker').style.left = offerPct + '%';
+    let delta = offer - avg;
+    if (ratio < 0.85) {
+      $('verdictBadge').textContent = 'TOO LOW';
+      $('verdictBadge').style.background = '#E07A5F';
+      $('offerCompareText').textContent = `Offer (${fmt(offer)}) is ${fmt(Math.abs(delta))} below fair value.`;
+    } else if (ratio <= 1.08) {
+      $('verdictBadge').textContent = 'FAIR OFFER';
+      $('verdictBadge').style.background = '#C68B59';
+      $('offerCompareText').textContent = `Offer (${fmt(offer)}) is right in line with fair value.`;
+    } else {
+      $('verdictBadge').textContent = 'GREAT DEAL';
+      $('verdictBadge').style.background = '#8AB17D';
+      $('offerCompareText').textContent = `Offer (${fmt(offer)}) is ${fmt(delta)} above market value!`;
+    }
+  } else {
+    $('offerMarker').style.display = 'none';
+    $('verdictBadge').textContent = 'ENTER OFFER';
+    $('offerCompareText').textContent = 'Enter an offer on the left to test if it is fair.';
+  }
+
+  return { a, b, avg, diff, age, storage };
+}
+
+function drawBowl() {
+  const c = $('bowlCanvas'), ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w * 0.62, cy = h * 0.48;
+  // Concentric error contours
+  for (let r = 85; r >= 15; r -= 16) {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 1.45, r * 0.78, -0.25, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(111, 68, 42, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  // Gradient descent path
+  const pts = [
+    [55, 155], [95, 132], [135, 114], [172, 101], [202, 94], [cx, cy]
+  ];
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  pts.forEach(p => ctx.lineTo(p[0], p[1]));
+  ctx.strokeStyle = '#6F442A';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  pts.forEach((p, idx) => {
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], idx === pts.length - 1 ? 5.5 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = idx === pts.length - 1 ? '#241710' : '#C68B59';
+    ctx.fill();
+  });
+
+  ctx.font = '10px "DM Mono", monospace';
+  ctx.fillStyle = '#6F442A';
+  ctx.fillText('START', 38, 172);
+  ctx.fillText('OLS + GD MINIMUM', cx - 44, cy - 12);
+}
+
+function render() {
+  $('tbody').innerHTML = data.map((d, i) => `
+    <tr>
+      <td>MB-${String(i + 1).padStart(3, '0')}</td>
+      <td>${d.age.toFixed(1)} yrs</td>
+      <td>${d.storage} GB</td>
+      <td>${fmt(d.price)}</td>
+      <td><span class="pill">LEARNED</span></td>
+    </tr>
+  `).join('');
+  $('sampStat').textContent = data.length;
+  train();
+  prediction();
+}
+
+function toast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  setTimeout(() => $('toast').classList.remove('show'), 2400);
+}
+
+$('age').addEventListener('input', () => {
+  $('ageOut').textContent = (+$('age').value).toFixed(1) + ' yrs';
+  prediction();
+});
+$('storage').addEventListener('input', prediction);
+$('offerInput').addEventListener('input', prediction);
+$('calculate').onclick = () => { let r = prediction(); toast('Fair value updated: ' + fmt(r.avg)); };
+$('explain').onclick = () => {
+  let r = prediction();
+  $('explainText').textContent = `Base value is ${fmt(models.ols[0])}. Subtracting ${fmt(Math.abs(models.ols[1]))}/yr × ${r.age} yrs and adding storage adjustment for ${r.storage} GB gives ${fmt(r.a)} (Normal Equation) and ${fmt(r.b)} (Gradient Descent).`;
+};
+$('addCustom').onclick = () => {
+  let age = parseFloat($('newAge').value);
+  let storage = parseInt($('newStorage').value, 10);
+  let price = parseFloat($('newPrice').value);
+  if (isNaN(age) || isNaN(price) || price <= 0) {
+    toast('Please enter a valid age and sold price.');
+    return;
+  }
+  data.push({ age, storage, price });
+  render();
+  toast('Added sale & retrained both formulas!');
+};
+$('reset').onclick = () => {
+  data = initial.map(x => ({ ...x }));
+  render();
+  toast('Dataset reset to original 12 sales.');
+};
+$('theme').onclick = () => {
+  let dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('theme').textContent = dark ? '☀' : '☾';
+};
+
+render();
+</script>
+</body>
+</html>
